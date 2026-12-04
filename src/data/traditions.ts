@@ -63,7 +63,7 @@ export const traditions: Tradition[] = [
       'Before electric lights, trees were lit with small candles. Electric Christmas lights were first used in the 1880s.',
       'Tinsel was originally made from thin strips of real silver. Today it is plastic or metallic foil.',
     ],
-    videoId: '',
+    videoId: 'xmAx7GEDyVI',
   },
   {
     slug: 'bakery',
