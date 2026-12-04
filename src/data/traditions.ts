@@ -33,7 +33,7 @@ export const traditions: Tradition[] = [
       'Hanging lit stars is a much-loved Christmas custom in India, including in Kerala and Goa, and they are often made at home from paper and bamboo.',
       'The Moravian star, a many-pointed lantern, is a well-known Christmas star tradition. It comes from Germany in the 1800s.',
     ],
-    videoId: '',
+    videoId: 'TtoS9Q9k6gk',
   },
   {
     slug: 'tree',
