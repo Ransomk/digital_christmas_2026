@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import YouTubeEmbed from '../components/YouTubeEmbed'
 import { traditions } from '../data/traditions'
 
 /** Generic themed page following the plan's content structure. */
@@ -22,7 +23,9 @@ export default function TraditionPage() {
       <section className="mt-8"><p className="text-lg">{t.intro}</p></section>
       <section className="mt-8">
         <h2 className="font-display text-2xl text-gold">The Story Behind the Tradition</h2>
-        <p className="mt-2">{t.story}</p>
+        {t.story.map((p) => (
+          <p key={p} className="mt-3">{p}</p>
+        ))}
       </section>
       <section className="mt-8">
         <h2 className="font-display text-2xl text-gold">What It Symbolizes</h2>
@@ -34,7 +37,10 @@ export default function TraditionPage() {
           {t.didYouKnow.map((f) => <li key={f}>{f}</li>)}
         </ul>
       </section>
-      {/* Video embed + page-specific experience slot goes here (see BUILD_PLAN.md). */}
+      <section className="mt-8">
+        <h2 className="mb-3 font-display text-2xl text-gold">Watch</h2>
+        <YouTubeEmbed videoId={t.videoId} title={t.title} />
+      </section>
     </article>
   )
 }

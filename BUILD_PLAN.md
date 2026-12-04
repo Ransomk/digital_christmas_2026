@@ -15,11 +15,12 @@ React + TypeScript, Vite, Tailwind CSS v4, Framer Motion, Lucide icons, canvas s
 - [x] Vite + React + TS + Tailwind project, dependencies installed
 - [x] `HashRouter`, relative base, `gh-pages` deploy script (`npm run deploy`)
 - [x] Git repo created: `https://github.ibm.com/rans-kumar/digital-christmas-2026`
-- [ ] Run first `npm run deploy`, then set Pages source to branch `gh-pages` / root in repo Settings
-- [ ] Confirm the resulting enterprise Pages URL loads
+- [x] First `npm run deploy` done; Pages source set to `gh-pages` / root
+- [x] Site loads: https://pages.github.ibm.com/rans-kumar/digital-christmas-2026/
 
 ### 1.2 Landing page (skeleton in place)
-- [x] "Merry Christmas!" hero with animated reveal, welcome copy, tradition cards
+- [x] "Merry Christmas!" hero with animated reveal, welcome copy, tradition cards (last row centred)
+- [x] Top nav hidden on landing page (cards act as navigation); kept on inner pages
 - [x] Snowfall canvas (respects reduced motion)
 - [ ] Night-sky village backdrop (SVG cottages, tree, stars, twinkling lights, occasional sleigh)
 - [ ] Sequential light-up animation
@@ -27,18 +28,19 @@ React + TypeScript, Vite, Tailwind CSS v4, Framer Motion, Lucide icons, canvas s
 - [ ] Play "We Wish You a Merry Christmas" / random carol on user click (no autoplay with sound)
 
 ### 1.3 Navigation and music
-- [x] Responsive nav (hamburger on mobile), keyboard accessible
+- [x] Responsive nav (hamburger below 1024px), keyboard accessible, icon/label alignment fixed
 - [x] Floating music player with play/pause/mute, no autoplay
 - [ ] Add licensed background instrumental in `public/audio/background.mp3` (audio files to be supplied by you later; UI works without them)
 
 ### 1.4 Five core pages (generic template in place; content is TODO)
 Each follows: Intro -> Story -> Symbolism -> Did You Know -> Experience/video.
-- [ ] Star: significance, origins, star-themed imagery, short video
+- [x] Star: written content done (story, symbolism, facts); video placeholder
 - [ ] Tree: write-up or rhyme, origins, tree imagery, short video
 - [ ] Bakery: why plum cake = Christmas, Indian sweets table (Kerala, Goa, Maharashtra, Mangalore), easy recipe (with eggless / non-alcoholic variants, storage), short video
 - [ ] Santa: Saint Nicholas origins, Santa's mission, separate history from legend
 - [ ] Carols: carolling tradition, lyrics of **public-domain** carols only, playlist of 4-5 carols with on-page playback
-- [ ] Per-page themed background/imagery and a reusable `YouTubeEmbed` (lazy-loaded, privacy-enhanced `youtube-nocookie.com`, with fallback link)
+- [x] Reusable `YouTubeEmbed` (click-to-load, `youtube-nocookie.com`, fallback link, "coming soon" placeholder when no video ID)
+- [ ] Per-page themed background/imagery
 
 ### 1.5 Final polish and launch (Phase 5)
 - [ ] Mobile responsiveness pass
@@ -65,6 +67,7 @@ Each follows: Intro -> Story -> Symbolism -> Did You Know -> Experience/video.
 ## Dropped
 - Noel assistant, suggested questions, AI trivia, generative AI backend, snow-globe nav item.
 
-## Open items needing your input
-1. YouTube video URLs/IDs for: landing story, Star, Tree, Plum cake history, Santa/Saint Nicholas (carols use the playlist).
-2. Audio files (background instrumental, 4-5 carols) - to be added later.
+## Open items needing your input (all deferred by you)
+1. YouTube video IDs - placeholders for now; set `videoId` per page in `src/data/traditions.ts`.
+2. Audio files (background instrumental, carols) - to be supplied later.
+3. Carols page: each track plays a YouTube embed if it has a video ID, otherwise an audio file once added.
