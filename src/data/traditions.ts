@@ -157,9 +157,19 @@ export const traditions: Tradition[] = [
     emoji: '🎅',
     tagline: 'The legend of Santa Claus',
     intro: 'Behind the red suit is a very old story of kindness.',
-    story: ['TODO: Saint Nicholas of Myra, Sinterklaas, modern Santa. Separate history from legend.'],
-    symbolizes: 'Generosity and the joy of giving.',
-    didYouKnow: ['TODO fact 1', 'TODO fact 2'],
+    story: [
+      'What we know: Nicholas was a Christian bishop in Myra, in what is now Turkey, in the 4th century. He was remembered after his death for his kindness and care for people in need, and his feast day is 6 December.',
+      'What the legends add: the best-known story says he secretly gave gold to a poor family so that their daughters would not be left without a future. Tales like this made him the patron of children and of gift-giving. Historians cannot confirm the details, so they are best told as stories.',
+      'The tradition travelled across Europe. In the Netherlands, Sinterklaas arrives in winter and children leave out a shoe. Britain has Father Christmas, and France has Père Noël. Dutch settlers took Sinterklaas to North America, where the name became "Santa Claus".',
+      'The Santa we know today took shape in the 1800s through poems, stories and drawings. These gave him the sleigh, the reindeer, the chimney and the cheerful, round figure in red. His mission, as the story goes, is to spread joy to children everywhere on Christmas Eve.',
+    ],
+    symbolizes: 'Generosity, kindness and the joy of giving. At heart, Santa is a reminder to look after others, especially those in need.',
+    didYouKnow: [
+      'The "St Nicholas" of history and the "Santa Claus" of stories are connected, but they are not the same: one was a real bishop, the other a figure that grew over many centuries.',
+      'Many children around the world leave out a treat for Santa. In some countries it is cookies and milk, and in others a carrot for the reindeer.',
+      'In India, Santa is a familiar sight in December, from school plays and church events to shop windows and Christmas markets.',
+    ],
+    videoId: '',
   },
   {
     slug: 'carols',
