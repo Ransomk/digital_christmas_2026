@@ -27,6 +27,14 @@ export default function TraditionPage() {
           <p key={p} className="mt-3">{p}</p>
         ))}
       </section>
+      {t.rhyme && (
+        <section className="mt-8">
+          <h2 className="font-display text-2xl text-gold">A Little Rhyme</h2>
+          <blockquote className="mt-3 border-l-4 border-gold/50 pl-4 italic">
+            {t.rhyme.map((line) => <p key={line}>{line}</p>)}
+          </blockquote>
+        </section>
+      )}
       <section className="mt-8">
         <h2 className="font-display text-2xl text-gold">What It Symbolizes</h2>
         <p className="mt-2">{t.symbolizes}</p>

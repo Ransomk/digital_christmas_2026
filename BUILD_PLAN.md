@@ -35,7 +35,7 @@ React + TypeScript, Vite, Tailwind CSS v4, Framer Motion, Lucide icons, canvas s
 ### 1.4 Five core pages (generic template in place; content is TODO)
 Each follows: Intro -> Story -> Symbolism -> Did You Know -> Experience/video.
 - [x] Star: written content done (story, symbolism, facts); video placeholder
-- [ ] Tree: write-up or rhyme, origins, tree imagery, short video
+- [x] Tree: written content + original rhyme done; video placeholder
 - [ ] Bakery: why plum cake = Christmas, Indian sweets table (Kerala, Goa, Maharashtra, Mangalore), easy recipe (with eggless / non-alcoholic variants, storage), short video
 - [ ] Santa: Saint Nicholas origins, Santa's mission, separate history from legend
 - [ ] Carols: carolling tradition, lyrics of **public-domain** carols only, playlist of 4-5 carols with on-page playback

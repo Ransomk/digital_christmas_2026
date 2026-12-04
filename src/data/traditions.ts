@@ -11,6 +11,8 @@ export interface Tradition {
   didYouKnow: string[]
   /** YouTube video ID; empty shows a placeholder. */
   videoId?: string
+  /** Optional short rhyme, one line per entry. */
+  rhyme?: string[]
 }
 
 // Initial copy is placeholder-level; flesh out + fact-check during Phase 1 content work.
@@ -41,9 +43,27 @@ export const traditions: Tradition[] = [
     emoji: '🎄',
     tagline: 'The evergreen symbol of Christmas',
     intro: 'Why do we bring a tree indoors in the middle of winter?',
-    story: ['TODO: evergreens in winter festivals, European decorated trees, spread worldwide. Add rhyme.'],
-    symbolizes: 'Enduring life and hope through the dark of winter.',
-    didYouKnow: ['TODO fact 1', 'TODO fact 2'],
+    story: [
+      'Long before Christmas trees, people brought evergreen branches indoors in midwinter. While other plants looked bare, evergreens stayed green. They were a reminder that spring would return.',
+      'Decorated trees as we know them grew out of German-speaking lands in the 1500s. Early trees were hung with apples, nuts and paper flowers. Candles came later, and glass ornaments later still.',
+      'The custom spread slowly. It reached Britain in the 1800s and became hugely popular after a picture of Queen Victoria and her family around a tree was published in 1848. Migrants and missionaries carried it around the world.',
+      'Today the tree stands in homes, churches and town squares everywhere. In India, many families put up a tree at home, and some use a local tree such as a mango or banana tree when a fir is hard to find.',
+    ],
+    rhyme: [
+      'Little tree, so tall and green,',
+      'Brightest sight I\'ve ever seen.',
+      'Lights that twinkle, stars that shine,',
+      'Gifts beneath, and all is fine.',
+      'Winter nights are cold and long,',
+      'But your branches hold a song.',
+    ],
+    symbolizes: 'Enduring life and hope through the dark of winter. The lights and the star on top stand for joy and guidance.',
+    didYouKnow: [
+      'The word "evergreen" says it all: these trees keep their leaves all year, which is why they became a symbol of lasting life.',
+      'Before electric lights, trees were lit with small candles. Electric Christmas lights were first used in the 1880s.',
+      'Tinsel was originally made from thin strips of real silver. Today it is plastic or metallic foil.',
+    ],
+    videoId: '',
   },
   {
     slug: 'bakery',
