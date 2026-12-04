@@ -35,6 +35,20 @@ export default function TraditionPage() {
           </blockquote>
         </section>
       )}
+      {t.sweets && (
+        <section className="mt-8">
+          <h2 className="font-display text-2xl text-gold">Christmas Sweets Across India</h2>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            {t.sweets.map((s) => (
+              <li key={s.name} className="rounded-xl border border-gold/30 bg-white/5 p-4">
+                <p className="text-sm text-snow/60">{s.region}</p>
+                <p className="font-display text-lg text-gold">{s.name}</p>
+                <p className="mt-1 text-sm">{s.note}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="mt-8">
         <h2 className="font-display text-2xl text-gold">What It Symbolizes</h2>
         <p className="mt-2">{t.symbolizes}</p>

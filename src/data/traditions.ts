@@ -13,6 +13,8 @@ export interface Tradition {
   videoId?: string
   /** Optional short rhyme, one line per entry. */
   rhyme?: string[]
+  /** Optional regional sweets table. */
+  sweets?: { region: string; name: string; note: string }[]
 }
 
 // Initial copy is placeholder-level; flesh out + fact-check during Phase 1 content work.
@@ -71,9 +73,27 @@ export const traditions: Tradition[] = [
     emoji: '🍰',
     tagline: 'Sweet traditions of Christmas',
     intro: 'Plum cake is the taste of Christmas for millions across India.',
-    story: ['TODO: history of fruitcake, soaking fruit, plum cake in India, sweets by region, easy recipe.'],
-    symbolizes: 'Sharing, hospitality and celebration.',
-    didYouKnow: ['TODO fact 1', 'TODO fact 2'],
+    story: [
+      'Rich fruit cakes have been made in Europe for centuries. Dried fruit, nuts and spices were costly treats, so they were saved for special days. In Britain, the plum pudding and the fruit cake became part of Christmas.',
+      'The word "plum" once meant dried fruit in general, such as raisins and prunes, so a plum cake does not have to contain plums at all.',
+      'The fruit is often soaked for weeks, or even months, in rum, brandy or juice. This makes the cake moist and deeply flavoured. In many Indian homes, the soaking starts well before December.',
+      'The plum cake came to India with the British, and local bakers and families made it their own. In Kerala, it is closely tied to the story of the first Indian Christmas cake, baked in Thalassery in the 1880s. Today, bakeries across the country line their shelves with plum cakes in December.',
+    ],
+    sweets: [
+      { region: 'Kerala', name: 'Christmas Plum Cake', note: 'Dark, rich and fruity, with soaked dried fruit and warm spices.' },
+      { region: 'Goa', name: 'Bebinca', note: 'A layered pudding made with coconut milk, egg yolks and sugar, baked one thin layer at a time.' },
+      { region: 'Goa', name: 'Kulkuls', note: 'Small curled dough pieces, fried and coated in sugar. Their name comes from their shell-like shape.' },
+      { region: 'Maharashtra', name: 'Rose Cookies', note: 'Crisp, flower-shaped fried cookies made from a batter and dusted with sugar.' },
+      { region: 'Mangalorean communities', name: 'Neureos', note: 'Pastry parcels filled with coconut, nuts and jaggery or sugar, then fried.' },
+      { region: 'Across India', name: 'Christmas Fruitcake', note: 'A festive staple, baked at home and in bakeries from December.' },
+    ],
+    symbolizes: 'Sharing, hospitality and celebration. Plum cake is baked to be given away to neighbours, friends and family.',
+    didYouKnow: [
+      'Many families "stir the cake" together in November, a custom where everyone takes a turn mixing the fruit and making a wish.',
+      'A well-made fruit cake keeps for weeks, and some families keep a small piece for the next year.',
+      'Sweets such as kulkuls and neureos are often made in big batches by the whole family together, then shared with neighbours.',
+    ],
+    videoId: '',
   },
   {
     slug: 'santa',
