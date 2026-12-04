@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import CarolPlaylist from '../components/CarolPlaylist'
 import YouTubeEmbed from '../components/YouTubeEmbed'
 import { traditions } from '../data/traditions'
 
@@ -49,6 +50,12 @@ export default function TraditionPage() {
           </ul>
         </section>
       )}
+      {t.carols && (
+        <section className="mt-8">
+          <h2 className="font-display text-2xl text-gold">Carol Playlist</h2>
+          <CarolPlaylist carols={t.carols} />
+        </section>
+      )}
       {t.recipe && (
         <section className="mt-8">
           <h2 className="font-display text-2xl text-gold">Easy Plum Cake Recipe</h2>
@@ -84,10 +91,12 @@ export default function TraditionPage() {
           {t.didYouKnow.map((f) => <li key={f}>{f}</li>)}
         </ul>
       </section>
-      <section className="mt-8">
-        <h2 className="mb-3 font-display text-2xl text-gold">Watch</h2>
-        <YouTubeEmbed videoId={t.videoId} title={t.title} vertical={t.videoVertical} />
-      </section>
+      {!t.carols && (
+        <section className="mt-8">
+          <h2 className="mb-3 font-display text-2xl text-gold">Watch</h2>
+          <YouTubeEmbed videoId={t.videoId} title={t.title} vertical={t.videoVertical} />
+        </section>
+      )}
     </article>
   )
 }

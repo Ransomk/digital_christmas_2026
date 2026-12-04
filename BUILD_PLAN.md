@@ -38,7 +38,7 @@ Each follows: Intro -> Story -> Symbolism -> Did You Know -> Experience/video.
 - [x] Tree: written content + original rhyme done; video placeholder
 - [x] Bakery: story, sweets cards, facts, recipe (eggless / non-alcoholic variants, storage) and Shorts video done
 - [x] Santa: Saint Nicholas origins, Santa's mission, history separated from legend; video placeholder
-- [ ] Carols: carolling tradition, lyrics of **public-domain** carols only, playlist of 4-5 carols with on-page playback
+- [-] Carols: history, origin notes and 5-carol playlist component done (YouTube or audio per track). **Still to supply: lyrics (public-domain only), YouTube IDs and/or audio files**
 - [x] Reusable `YouTubeEmbed` (click-to-load, `youtube-nocookie.com`, fallback link, "coming soon" placeholder when no video ID)
 - [ ] Per-page themed background/imagery
 

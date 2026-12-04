@@ -11,6 +11,18 @@ export interface Tradition {
   didYouKnow: string[]
   /** YouTube video ID; empty shows a placeholder. */
   videoId?: string
+  /** Optional carol playlist. lyrics / videoId / audio are filled in later. */
+  carols?: {
+    id: string
+    title: string
+    origin: string
+    /** Public-domain lyrics only, one line per entry. */
+    lyrics?: string[]
+    /** YouTube video ID, if embedding is used. */
+    videoId?: string
+    /** File name inside public/audio/, if audio is used. */
+    audio?: string
+  }[]
   /** True for portrait YouTube Shorts. */
   videoVertical?: boolean
   /** Optional recipe section. */
@@ -177,8 +189,45 @@ export const traditions: Tradition[] = [
     emoji: '🎶',
     tagline: 'The sounds of Christmas',
     intro: 'Few things say Christmas like a room full of people singing.',
-    story: ['TODO: origins of carolling, house-to-house singing, carols in India, lyrics (public-domain only).'],
-    symbolizes: 'Community, joy and shared celebration.',
-    didYouKnow: ['TODO fact 1', 'TODO fact 2'],
+    story: [
+      'The word "carol" once meant a song with dancing, and early carols were not only sung at Christmas. Over the centuries, carols became tied to the season, and by the Middle Ages many were sung in celebration of the birth of Jesus.',
+      'In Britain, groups would walk from house to house in winter, singing and wishing neighbours well. This is where the custom of going carolling and "wassailing" comes from. In many places, carollers are given a warm drink or a sweet in return.',
+      'Church services and choirs also keep carols alive. Many well-loved carols are sung at candlelit services, such as nine lessons and carols, on Christmas Eve.',
+      'In India, carol singing is a much-loved part of the season. Groups often go from home to home on the nights before Christmas, sometimes with a band or a guitar, and singing is part of midnight Mass and community gatherings.',
+    ],
+    symbolizes: 'Community, joy and shared celebration. A carol is meant to be sung together.',
+    didYouKnow: [
+      'Many familiar carols are over 150 years old, and some are much older.',
+      'Carol singers in India sometimes sing in local languages as well as in English.',
+      'Some of the best-loved carols were first written in German, Latin or French and then translated.',
+    ],
+    videoId: '',
+    carols: [
+      {
+        id: 'silent-night',
+        title: 'Silent Night',
+        origin: 'Written in Austria in 1818, with words by Joseph Mohr and music by Franz Gruber. It has since been translated into hundreds of languages.',
+      },
+      {
+        id: 'joy-to-the-world',
+        title: 'Joy to the World',
+        origin: 'Words by the English hymn writer Isaac Watts, published in 1719. The tune we know today is later.',
+      },
+      {
+        id: 'o-come-all-ye-faithful',
+        title: 'O Come, All Ye Faithful',
+        origin: 'Originally a Latin hymn, "Adeste Fideles", from the 1700s. It was later translated into English.',
+      },
+      {
+        id: 'hark-the-herald',
+        title: 'Hark! The Herald Angels Sing',
+        origin: 'Words by Charles Wesley in the 1700s. The tune we use today was adapted from a piece by Felix Mendelssohn.',
+      },
+      {
+        id: 'we-wish-you-a-merry-christmas',
+        title: 'We Wish You a Merry Christmas',
+        origin: 'A traditional English carol from the West Country, sung by carollers who hoped for a treat in return.',
+      },
+    ],
   },
 ]
