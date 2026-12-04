@@ -1,0 +1,40 @@
+import { Link, useParams } from 'react-router-dom'
+import { traditions } from '../data/traditions'
+
+/** Generic themed page following the plan's content structure. */
+export default function TraditionPage() {
+  const { slug } = useParams()
+  const t = traditions.find((x) => x.slug === slug)
+
+  if (!t) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-16">
+        <p>Page not found. <Link className="text-gold underline" to="/">Back to the village</Link></p>
+      </div>
+    )
+  }
+
+  return (
+    <article className="mx-auto max-w-3xl px-4 py-12">
+      <h1 className="font-display text-4xl text-gold">{t.emoji} {t.title}</h1>
+      <p className="mt-2 text-snow/70">{t.tagline}</p>
+
+      <section className="mt-8"><p className="text-lg">{t.intro}</p></section>
+      <section className="mt-8">
+        <h2 className="font-display text-2xl text-gold">The Story Behind the Tradition</h2>
+        <p className="mt-2">{t.story}</p>
+      </section>
+      <section className="mt-8">
+        <h2 className="font-display text-2xl text-gold">What It Symbolizes</h2>
+        <p className="mt-2">{t.symbolizes}</p>
+      </section>
+      <section className="mt-8">
+        <h2 className="font-display text-2xl text-gold">Did You Know?</h2>
+        <ul className="mt-2 list-disc pl-6">
+          {t.didYouKnow.map((f) => <li key={f}>{f}</li>)}
+        </ul>
+      </section>
+      {/* Video embed + page-specific experience slot goes here (see BUILD_PLAN.md). */}
+    </article>
+  )
+}
