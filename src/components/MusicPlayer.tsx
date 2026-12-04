@@ -12,9 +12,13 @@ export default function MusicPlayer() {
 
   const toggle = () => {
     const a = audio.current!
-    if (playing) a.pause()
-    else a.play().catch(() => setPlaying(false))
-    setPlaying(!playing)
+    if (playing) {
+      a.pause()
+      setPlaying(false)
+    } else {
+      // Stays "paused" if the file is missing or the browser blocks playback.
+      a.play().then(() => setPlaying(true)).catch(() => setPlaying(false))
+    }
   }
 
   return (

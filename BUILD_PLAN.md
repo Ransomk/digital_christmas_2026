@@ -7,28 +7,29 @@ Derived from [`Christmas_Chronicles_Plan.md`](Christmas_Chronicles_Plan.md) and 
 **Order of work:** Essential -> High -> Optional. Do not start a tier until the previous one is done.
 
 ## Stack
-React + TypeScript, Vite, Tailwind CSS v4, Framer Motion, Lucide icons, canvas snowfall, HTML5 audio. Content lives in `src/data/*`. Deployed by GitHub Actions to GitHub Pages. `HashRouter` + `base: './'` so deep links and asset paths work under any repo sub-path.
+React + TypeScript, Vite, Tailwind CSS v4, Framer Motion, Lucide icons, canvas snowfall, HTML5 audio. Content lives in `src/data/*`. GitHub Actions is not enabled, so the site is published manually with `npm run deploy`, which builds and pushes `dist` to the `gh-pages` branch. `HashRouter` + `base: './'` so deep links and asset paths work under any repo sub-path. Videos are YouTube embeds; audio files will be added later.
 
 ## Tier 1 - ESSENTIAL (build first)
 
 ### 1.1 Setup and deployment (scaffolded)
 - [x] Vite + React + TS + Tailwind project, dependencies installed
-- [x] `HashRouter`, relative base, `.github/workflows/deploy.yml`
-- [ ] Initialise git repo, push to GitHub Enterprise, enable Pages (source: GitHub Actions) - **needs repo URL**
-- [ ] Confirm the enterprise Pages URL and that the Actions workflow is permitted
+- [x] `HashRouter`, relative base, `gh-pages` deploy script (`npm run deploy`)
+- [x] Git repo created: `https://github.ibm.com/rans-kumar/digital-christmas-2026`
+- [ ] Run first `npm run deploy`, then set Pages source to branch `gh-pages` / root in repo Settings
+- [ ] Confirm the resulting enterprise Pages URL loads
 
 ### 1.2 Landing page (skeleton in place)
 - [x] "Merry Christmas!" hero with animated reveal, welcome copy, tradition cards
 - [x] Snowfall canvas (respects reduced motion)
 - [ ] Night-sky village backdrop (SVG cottages, tree, stars, twinkling lights, occasional sleigh)
 - [ ] Sequential light-up animation
-- [ ] Featured Christmas story: video or podcast embed (plan.md)
+- [ ] Featured Christmas story: YouTube embed (plan.md)
 - [ ] Play "We Wish You a Merry Christmas" / random carol on user click (no autoplay with sound)
 
 ### 1.3 Navigation and music
 - [x] Responsive nav (hamburger on mobile), keyboard accessible
 - [x] Floating music player with play/pause/mute, no autoplay
-- [ ] Add licensed background instrumental in `public/audio/background.mp3`
+- [ ] Add licensed background instrumental in `public/audio/background.mp3` (audio files to be supplied by you later; UI works without them)
 
 ### 1.4 Five core pages (generic template in place; content is TODO)
 Each follows: Intro -> Story -> Symbolism -> Did You Know -> Experience/video.
@@ -37,7 +38,7 @@ Each follows: Intro -> Story -> Symbolism -> Did You Know -> Experience/video.
 - [ ] Bakery: why plum cake = Christmas, Indian sweets table (Kerala, Goa, Maharashtra, Mangalore), easy recipe (with eggless / non-alcoholic variants, storage), short video
 - [ ] Santa: Saint Nicholas origins, Santa's mission, separate history from legend
 - [ ] Carols: carolling tradition, lyrics of **public-domain** carols only, playlist of 4-5 carols with on-page playback
-- [ ] Per-page themed background/imagery and a reusable `VideoEmbed` (lazy, with fallback link)
+- [ ] Per-page themed background/imagery and a reusable `YouTubeEmbed` (lazy-loaded, privacy-enhanced `youtube-nocookie.com`, with fallback link)
 
 ### 1.5 Final polish and launch (Phase 5)
 - [ ] Mobile responsiveness pass
@@ -53,12 +54,11 @@ Each follows: Intro -> Story -> Symbolism -> Did You Know -> Experience/video.
 - [ ] Christmas jukebox (richer version of the carols playlist: stories, play/pause, switch tracks)
 - [ ] Christmas countdown
 - [ ] Christmas wish experience / greeting generator (template-based, no AI)
-- [ ] Interactive plum cake recipe steps (plan lists High in Phase 2 but Optional in the MVP table - confirm)
 
 ## Tier 3 - OPTIONAL (only after Tiers 1 and 2)
 - [ ] Interactive Santa tracker / "Help Santa deliver presents" mini-game
 - [ ] Christmas Around the World SVG map
-- [ ] Virtual plum cake baking, "What's your Christmas sweet?" quiz
+- [ ] Interactive plum cake baking steps (moved here from High, per your decision), "What's your Christmas sweet?" quiz
 - [ ] Christmas photo corner
 - [ ] Extra animations and Easter eggs
 
@@ -66,6 +66,5 @@ Each follows: Intro -> Story -> Symbolism -> Did You Know -> Experience/video.
 - Noel assistant, suggested questions, AI trivia, generative AI backend, snow-globe nav item.
 
 ## Open items needing your input
-1. GitHub Enterprise repo name/URL, and whether Actions deployment is allowed (else switch to publishing `dist` from a `gh-pages` branch).
-2. Source of media: video/podcast links (YouTube embed vs hosted file) and licensed audio.
-3. Plum cake interactive: High (Phase 2) or Optional (MVP table)?
+1. YouTube video URLs/IDs for: landing story, Star, Tree, Plum cake history, Santa/Saint Nicholas (carols use the playlist).
+2. Audio files (background instrumental, 4-5 carols) - to be added later.
