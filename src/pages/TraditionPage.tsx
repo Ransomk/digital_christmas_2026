@@ -49,6 +49,31 @@ export default function TraditionPage() {
           </ul>
         </section>
       )}
+      {t.recipe && (
+        <section className="mt-8">
+          <h2 className="font-display text-2xl text-gold">Easy Plum Cake Recipe</h2>
+          <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
+            <div><dt className="text-snow/60">Makes</dt><dd>{t.recipe.serves}</dd></div>
+            <div><dt className="text-snow/60">Preparation</dt><dd>{t.recipe.prepTime}</dd></div>
+            <div><dt className="text-snow/60">Baking time</dt><dd>{t.recipe.bakeTime}</dd></div>
+            <div><dt className="text-snow/60">Oven temperature</dt><dd>{t.recipe.temperature}</dd></div>
+          </dl>
+          <h3 className="mt-5 font-display text-xl text-gold">Ingredients</h3>
+          <ul className="mt-2 list-disc pl-6">
+            {t.recipe.ingredients.map((i) => <li key={i}>{i}</li>)}
+          </ul>
+          <h3 className="mt-5 font-display text-xl text-gold">Method</h3>
+          <ol className="mt-2 list-decimal space-y-2 pl-6">
+            {t.recipe.steps.map((s) => <li key={s}>{s}</li>)}
+          </ol>
+          <h3 className="mt-5 font-display text-xl text-gold">Variations</h3>
+          {t.recipe.variations.map((v) => (
+            <p key={v.title} className="mt-2"><strong>{v.title}:</strong> {v.text}</p>
+          ))}
+          <h3 className="mt-5 font-display text-xl text-gold">Storage</h3>
+          <p className="mt-2">{t.recipe.storage}</p>
+        </section>
+      )}
       <section className="mt-8">
         <h2 className="font-display text-2xl text-gold">What It Symbolizes</h2>
         <p className="mt-2">{t.symbolizes}</p>
@@ -61,7 +86,7 @@ export default function TraditionPage() {
       </section>
       <section className="mt-8">
         <h2 className="mb-3 font-display text-2xl text-gold">Watch</h2>
-        <YouTubeEmbed videoId={t.videoId} title={t.title} />
+        <YouTubeEmbed videoId={t.videoId} title={t.title} vertical={t.videoVertical} />
       </section>
     </article>
   )

@@ -36,7 +36,7 @@ React + TypeScript, Vite, Tailwind CSS v4, Framer Motion, Lucide icons, canvas s
 Each follows: Intro -> Story -> Symbolism -> Did You Know -> Experience/video.
 - [x] Star: written content done (story, symbolism, facts); video placeholder
 - [x] Tree: written content + original rhyme done; video placeholder
-- [-] Bakery: story, sweets cards and facts done; **recipe (eggless / non-alcoholic variants, storage) still to do**; video placeholder
+- [x] Bakery: story, sweets cards, facts, recipe (eggless / non-alcoholic variants, storage) and Shorts video done
 - [ ] Santa: Saint Nicholas origins, Santa's mission, separate history from legend
 - [ ] Carols: carolling tradition, lyrics of **public-domain** carols only, playlist of 4-5 carols with on-page playback
 - [x] Reusable `YouTubeEmbed` (click-to-load, `youtube-nocookie.com`, fallback link, "coming soon" placeholder when no video ID)

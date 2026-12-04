@@ -5,15 +5,18 @@ interface Props {
   /** YouTube video ID. Leave empty to show a "coming soon" placeholder. */
   videoId?: string
   title: string
+  /** Use a portrait frame for YouTube Shorts. */
+  vertical?: boolean
 }
 
 /**
  * Click-to-load YouTube embed. Nothing is requested from YouTube until the
  * visitor clicks, which keeps pages light and works if YouTube is blocked.
  */
-export default function YouTubeEmbed({ videoId, title }: Props) {
+export default function YouTubeEmbed({ videoId, title, vertical }: Props) {
   const [loaded, setLoaded] = useState(false)
-  const frame = 'aspect-video w-full overflow-hidden rounded-xl border border-gold/30 bg-black/40'
+  const shape = vertical ? 'mx-auto aspect-[9/16] w-full max-w-xs' : 'aspect-video w-full'
+  const frame = `${shape} overflow-hidden rounded-xl border border-gold/30 bg-black/40`
 
   if (!videoId) {
     return (

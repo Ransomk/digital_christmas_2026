@@ -11,6 +11,19 @@ export interface Tradition {
   didYouKnow: string[]
   /** YouTube video ID; empty shows a placeholder. */
   videoId?: string
+  /** True for portrait YouTube Shorts. */
+  videoVertical?: boolean
+  /** Optional recipe section. */
+  recipe?: {
+    serves: string
+    prepTime: string
+    bakeTime: string
+    temperature: string
+    ingredients: string[]
+    steps: string[]
+    variations: { title: string; text: string }[]
+    storage: string
+  }
   /** Optional short rhyme, one line per entry. */
   rhyme?: string[]
   /** Optional regional sweets table. */
@@ -93,7 +106,50 @@ export const traditions: Tradition[] = [
       'A well-made fruit cake keeps for weeks, and some families keep a small piece for the next year.',
       'Sweets such as kulkuls and neureos are often made in big batches by the whole family together, then shared with neighbours.',
     ],
-    videoId: '',
+    recipe: {
+      serves: 'Makes one 8-inch round cake, about 10 slices',
+      prepTime: '30 minutes, plus soaking the fruit overnight or longer',
+      bakeTime: '50 to 60 minutes',
+      temperature: '160°C (325°F)',
+      ingredients: [
+        '250 g mixed dried fruit (raisins, currants, chopped dates, tutti frutti)',
+        '75 g chopped nuts (cashews or almonds)',
+        '120 ml rum, brandy or orange juice, for soaking',
+        '200 g plain flour (maida)',
+        '1 tsp baking powder',
+        '1/2 tsp baking soda',
+        '1 tsp mixed spice (cinnamon, nutmeg and clove powder)',
+        '1/4 tsp salt',
+        '150 g soft butter',
+        '150 g soft brown sugar',
+        '3 eggs, at room temperature',
+        '1 tsp vanilla essence',
+        '1 tbsp honey',
+      ],
+      steps: [
+        'Soak the dried fruit and nuts in the rum or juice in a covered bowl, at least overnight. A few days is even better.',
+        'Heat the oven to 160°C (325°F). Grease an 8-inch round tin and line the base and sides with baking paper.',
+        'Sift the flour, baking powder, baking soda, spice and salt together. Toss a spoonful of this mix through the soaked fruit so it does not sink.',
+        'Beat the butter and sugar until pale and creamy. Beat in the honey.',
+        'Add the eggs one at a time, beating well after each, then stir in the vanilla.',
+        'Fold in the flour mix gently, then fold in the fruit along with any liquid left in the bowl.',
+        'Spoon the batter into the tin, level the top and bake for 50 to 60 minutes. The cake is ready when a skewer pushed into the centre comes out clean.',
+        'Cool in the tin for 15 minutes, then lift out onto a rack to cool completely before slicing.',
+      ],
+      variations: [
+        {
+          title: 'Eggless',
+          text: 'Replace the 3 eggs with 150 g thick plain yoghurt and add an extra 1/2 tsp baking soda. The batter will be a little thicker, so loosen it with a splash of milk if needed. The cake will be slightly denser.',
+        },
+        {
+          title: 'Non-alcoholic',
+          text: 'Soak the fruit in orange juice, apple juice or strong black tea instead of rum or brandy. Everything else stays the same.',
+        },
+      ],
+      storage: 'Cool the cake fully, wrap it in baking paper and foil, and keep it in an airtight tin. It stays good for about a week at room temperature, 2 to 3 weeks in the fridge, and up to 3 months in the freezer. Cakes made without alcohol keep for less time, so refrigerate them.',
+    },
+    videoId: 'uI3V41b6UW4',
+    videoVertical: true,
   },
   {
     slug: 'santa',
