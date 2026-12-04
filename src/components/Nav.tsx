@@ -6,27 +6,28 @@ import { traditions } from '../data/traditions'
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded px-3 py-2 hover:text-gold ${isActive ? 'text-gold' : ''}`
+    `inline-flex items-center gap-2 whitespace-nowrap rounded px-3 py-2 text-sm hover:text-gold ${isActive ? 'text-gold' : ''}`
 
   return (
     <header className="relative z-20 border-b border-white/10 bg-midnight/70 backdrop-blur">
       <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link to="/" className="font-display text-xl text-gold">
+        <Link to="/" className="whitespace-nowrap font-display text-xl text-gold">
           🎄 Christmas Chronicles
         </Link>
         <button
-          className="md:hidden"
+          className="lg:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
           {open ? <X /> : <Menu />}
         </button>
-        <ul className={`${open ? 'flex' : 'hidden'} absolute left-0 top-full w-full flex-col bg-midnight p-4 md:static md:flex md:w-auto md:flex-row md:bg-transparent md:p-0`}>
+        <ul className={`${open ? 'flex' : 'hidden'} absolute left-0 top-full w-full flex-col bg-midnight p-4 lg:static lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-1 lg:bg-transparent lg:p-0`}>
           {traditions.map((t) => (
             <li key={t.slug}>
               <NavLink to={`/${t.slug}`} className={linkClass} onClick={() => setOpen(false)}>
-                {t.emoji} {t.title}
+                <span aria-hidden="true">{t.emoji}</span>
+                <span>{t.title}</span>
               </NavLink>
             </li>
           ))}

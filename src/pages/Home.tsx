@@ -18,9 +18,9 @@ export default function Home() {
       </p>
       <p className="mt-2 italic text-snow/70">Every Christmas tradition has a story. Let&apos;s discover them together!</p>
 
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-12 flex flex-wrap justify-center gap-4">
         {traditions.map((t) => (
-          <li key={t.slug}>
+          <li key={t.slug} className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.75rem)]">
             <Link
               to={`/${t.slug}`}
               className="block h-full rounded-xl border border-gold/30 bg-white/5 p-6 transition hover:-translate-y-1 hover:border-gold"
