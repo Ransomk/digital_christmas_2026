@@ -17,7 +17,7 @@ export default function TraditionPage() {
   }
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12">
+    <article className="mx-auto max-w-3xl px-4 py-12 pb-24">
       <h1 className="font-display text-4xl text-gold">{t.emoji} {t.title}</h1>
       <p className="mt-2 text-snow/70">{t.tagline}</p>
 
@@ -94,7 +94,7 @@ export default function TraditionPage() {
       {!t.carols && (
         <section className="mt-8">
           <h2 className="mb-3 font-display text-2xl text-gold">Watch</h2>
-          <YouTubeEmbed videoId={t.videoId} title={t.title} vertical={t.videoVertical} />
+          <YouTubeEmbed key={t.slug} videoId={t.videoId} title={t.title} vertical={t.videoVertical} />
         </section>
       )}
     </article>

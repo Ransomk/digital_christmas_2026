@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import YouTubeEmbed from './YouTubeEmbed'
+import { PAUSE_EVENT } from './MusicPlayer'
 import type { Tradition } from '../data/traditions'
 
 type Carol = NonNullable<Tradition['carols']>[number]
@@ -10,6 +11,7 @@ type Carol = NonNullable<Tradition['carols']>[number]
  */
 export default function CarolPlaylist({ carols }: { carols: Carol[] }) {
   const [index, setIndex] = useState(0)
+  // YouTubeEmbed is keyed by carol id below, so switching tracks resets to "Play video".
   const carol = carols[index]
 
   return (
@@ -19,8 +21,8 @@ export default function CarolPlaylist({ carols }: { carols: Carol[] }) {
           <li key={c.id}>
             <button
               onClick={() => setIndex(i)}
-              aria-current={i === index}
-              className={`w-full rounded-lg border px-3 py-2 text-left text-sm ${
+              aria-current={i === index ? 'true' : undefined}
+              className={`min-h-11 w-full rounded-lg border px-3 py-2 text-left text-sm ${
                 i === index ? 'border-gold bg-white/10 text-gold' : 'border-gold/30 hover:border-gold'
               }`}
             >
@@ -38,7 +40,7 @@ export default function CarolPlaylist({ carols }: { carols: Carol[] }) {
           {carol.videoId ? (
             <YouTubeEmbed key={carol.id} videoId={carol.videoId} title={carol.title} />
           ) : carol.audio ? (
-            <audio key={carol.id} controls preload="none" className="w-full" src={`${import.meta.env.BASE_URL}audio/${carol.audio}`} />
+            <audio key={carol.id} onPlay={() => window.dispatchEvent(new Event(PAUSE_EVENT))} controls preload="none" className="w-full" src={`${import.meta.env.BASE_URL}audio/${carol.audio}`} />
           ) : (
             <div className="flex aspect-video items-center justify-center rounded-xl border border-gold/30 bg-black/40 text-snow/60">
               Music coming soon

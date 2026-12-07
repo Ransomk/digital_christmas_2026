@@ -22,29 +22,31 @@ React + TypeScript, Vite, Tailwind CSS v4, Framer Motion, Lucide icons, canvas s
 - [x] "Merry Christmas!" hero with animated reveal, welcome copy, tradition cards (last row centred)
 - [x] Top nav hidden on landing page (cards act as navigation); kept on inner pages
 - [x] Snowfall canvas (respects reduced motion)
-- [ ] Night-sky village backdrop (SVG cottages, tree, stars, twinkling lights, occasional sleigh)
-- [ ] Sequential light-up animation
+- [x] Night-sky village backdrop (SVG cottages, tree, stars, twinkling lights, occasional sleigh) - built, needs your visual check
+- [x] Sequential light-up animation (windows, then tree lights, then star; static when reduced motion is on)
 - [ ] Featured Christmas story: YouTube embed (plan.md)
 - [ ] Play "We Wish You a Merry Christmas" / random carol on user click (no autoplay with sound)
 
 ### 1.3 Navigation and music
 - [x] Responsive nav (hamburger below 1024px), keyboard accessible, icon/label alignment fixed
 - [x] Floating music player with play/pause/mute, no autoplay
-- [ ] Add licensed background instrumental in `public/audio/background.mp3` (audio files to be supplied by you later; UI works without them)
+- [x] Background instrumental `public/audio/background.mp3` added (about 6 MB); player set to 40% volume, shows "Music unavailable" on failure
 
 ### 1.4 Five core pages (generic template in place; content is TODO)
 Each follows: Intro -> Story -> Symbolism -> Did You Know -> Experience/video.
 - [x] Star: written content done (story, symbolism, facts); video placeholder
 - [x] Tree: written content + original rhyme done; video placeholder
 - [x] Bakery: story, sweets cards, facts, recipe (eggless / non-alcoholic variants, storage) and Shorts video done
+- [x] Mistletoe: added at your request (story, symbolism, facts); video set (Frank Sinatra, "Mistletoe and Holly", `UtSUTIc8TM4`); the content needs a fact-check
 - [x] Santa: Saint Nicholas origins, Santa's mission, history separated from legend; video placeholder
-- [-] Carols: history, origin notes and 5-carol playlist component done (YouTube or audio per track). **Still to supply: lyrics (public-domain only), YouTube IDs and/or audio files**
+- [x] Carols: history, origin notes, 5-carol playlist with YouTube IDs and lyrics for all five carols (supplied by you). Not yet rebuilt or deployed.
+- [x] Santa page video set (FreeSchool, `4RW7Dnnt5Yg`)
 - [x] Reusable `YouTubeEmbed` (click-to-load, `youtube-nocookie.com`, fallback link, "coming soon" placeholder when no video ID)
 - [ ] Per-page themed background/imagery
 
 ### 1.5 Final polish and launch (Phase 5)
-- [ ] Mobile responsiveness pass
-- [ ] Accessibility: contrast, labels, keyboard, reduced motion, captions/transcripts
+- [-] Mobile responsiveness pass: code changes done (44px touch targets, smaller hero, spacing so the player does not cover content); needs a check on a real phone
+- [-] Accessibility: skip link, focus rings, aria states, page titles, reduced motion done. Not yet done: a contrast check with a tool, captions/transcripts
 - [ ] Performance: image optimisation, lazy media
 - [ ] Cross-browser check
 - [ ] Audio/video validation, fact-check and proofread content

@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-midnight: #0b1736;
+  --color-midnight: #5e1522;
   --color-forest: #14452f;
   --color-gold: #f5c542;
   --color-xmas-red: #c8102e;
@@ -17,16 +17,43 @@ body,
 
 body {
   margin: 0;
-  background: linear-gradient(180deg, var(--color-midnight) 0%, #162a5a 100%) fixed;
+  /* Fireside: warm cranberry glowing toward chestnut at the bottom. */
+  background: linear-gradient(180deg, #7d1b2b 0%, #a82a3b 50%, #7a3a1c 100%) fixed;
   color: var(--color-snow);
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  /* Village: show lights on and stars steady, no sleigh. */
+  .v-light {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .v-star {
+    opacity: 0.8 !important;
+    animation: none !important;
+  }
+  .v-sleigh {
+    display: none;
   }
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Play } from 'lucide-react'
+import { PAUSE_EVENT } from './MusicPlayer'
 
 interface Props {
   /** YouTube video ID. Leave empty to show a "coming soon" placeholder. */
@@ -34,14 +35,18 @@ export default function YouTubeEmbed({ videoId, title, vertical }: Props) {
         {loaded ? (
           <iframe
             className="h-full w-full"
-            src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
+            src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
             title={title}
             allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen
           />
         ) : (
           <button
-            onClick={() => setLoaded(true)}
+            onClick={() => {
+              // The video starts playing straight away, so stop the background music.
+              window.dispatchEvent(new Event(PAUSE_EVENT))
+              setLoaded(true)
+            }}
             aria-label={`Play video: ${title}`}
             className="flex h-full w-full items-center justify-center gap-2 text-gold hover:bg-white/5"
           >
